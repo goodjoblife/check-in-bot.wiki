@@ -20,8 +20,7 @@
 6. webhook 要放 bot server 的 url，以及驗證權杖 (verifyToken）。這邊的驗證權杖跟 accessToken 無關，可以自己取，可以亂數產生一個放進去。這個驗證權杖的目的是讓你的 bot server 不要隨便收到 request 就回應，而是看到這個 token 才回。
 下放註冊的事件中，請至少選取 `messages` & `messages_postback` 。
 ![2017-12-30 4 56 47](https://user-images.githubusercontent.com/3805975/34452815-9c5b8b96-ed82-11e7-8b4a-db808e720163.png)
-
-小白 ngrok 補充:
+小白 ngrok 補充：
 這邊 callback url 可以使用 ngrok，就不需要自己擁有一個 public domain (heroku) 就可以用 Messenger 打 request 到你 localhost
 ngrok 下載: https://ngrok.com/download
 下載之後只要執行 `./ngrok http <PORT>`，並一直開著
