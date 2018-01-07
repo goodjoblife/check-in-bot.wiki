@@ -21,6 +21,14 @@
 下放註冊的事件中，請至少選取 `messages` & `messages_postback` 。
 ![2017-12-30 4 56 47](https://user-images.githubusercontent.com/3805975/34452815-9c5b8b96-ed82-11e7-8b4a-db808e720163.png)
 
+小白 ngrok 補充:
+這邊 callback url 可以使用 ngrok，就不需要自己擁有一個 public domain (heroku) 就可以用 Messenger 打 request 到你 localhost
+ngrok 下載: https://ngrok.com/download
+下載之後只要執行 `./ngrok http <PORT>`，並一直開著
+會拿到 http 和 https 的 ngrok 連結 (E.g. https://xxx.ngrok.io)
+拿這個連結填入到上面設定 webhook 的回呼網址
+之後跟機器人聊天，應該就要可以看到從 Facebook 打 API 到 ngrok 的 request 了!
+
 7. 設定應用程式測試員
 左邊的「角色」點下去後，右邊可以設定不同角色，方便團隊夥伴做測試。在 App 還沒通過審查＆設定公開之前，只有這些人可以測試你的 app 。
 ![2017-12-30 5 13 46](https://user-images.githubusercontent.com/3805975/34452976-f33de920-ed84-11e7-9e90-574ee55ed8c3.png)
