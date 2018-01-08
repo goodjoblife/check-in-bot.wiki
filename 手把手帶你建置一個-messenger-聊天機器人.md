@@ -26,8 +26,7 @@
   - 下載之後只要執行 `./ngrok http <PORT>`
   - 一直開著會拿到 http 和 https 的 ngrok 連結 (E.g. https://xxx.ngrok.io)
   - 拿這個連結填入到上面設定 webhook 的回呼網址
-
-之後跟機器人聊天，應該就要可以看到從 Facebook 打 API 到 ngrok 的 request 了!
+  - 之後跟機器人聊天，應該就要可以看到從 Facebook 打 API 到 ngrok 的 request 了!
 
 7. 設定應用程式測試員
 左邊的「角色」點下去後，右邊可以設定不同角色，方便團隊夥伴做測試。在 App 還沒通過審查＆設定公開之前，只有這些人可以測試你的 app 。
