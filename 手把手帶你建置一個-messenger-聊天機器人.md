@@ -20,12 +20,13 @@
 6. webhook 要放 bot server 的 url，以及驗證權杖 (verifyToken）。這邊的驗證權杖跟 accessToken 無關，可以自己取，可以亂數產生一個放進去。這個驗證權杖的目的是讓你的 bot server 不要隨便收到 request 就回應，而是看到這個 token 才回。
 下放註冊的事件中，請至少選取 `messages` & `messages_postback` 。
 ![2017-12-30 4 56 47](https://user-images.githubusercontent.com/3805975/34452815-9c5b8b96-ed82-11e7-8b4a-db808e720163.png)
-小白 ngrok 補充：
-這邊 callback url 可以使用 ngrok，就不需要自己擁有一個 public domain (heroku) 就可以用 Messenger 打 request 到你 localhost
-ngrok 下載: https://ngrok.com/download
-下載之後只要執行 `./ngrok http <PORT>`，並一直開著
-會拿到 http 和 https 的 ngrok 連結 (E.g. https://xxx.ngrok.io)
-拿這個連結填入到上面設定 webhook 的回呼網址
+
+- 小白 ngrok 補充：這邊 callback url 可以使用 ngrok，就不需要自己擁有一個 public domain (heroku) 就可以用 Messenger 打 request 到你 localhost
+  - ngrok 下載: https://ngrok.com/download
+  - 下載之後只要執行 `./ngrok http <PORT>`
+  - 一直開著會拿到 http 和 https 的 ngrok 連結 (E.g. https://xxx.ngrok.io)
+  - 拿這個連結填入到上面設定 webhook 的回呼網址
+
 之後跟機器人聊天，應該就要可以看到從 Facebook 打 API 到 ngrok 的 request 了!
 
 7. 設定應用程式測試員
