@@ -29,6 +29,7 @@
 ![2017-12-30 4 35 55](https://user-images.githubusercontent.com/3805975/34452685-4f426f7a-ed80-11e7-95dc-85001c75b238.png)
 
 操作完以上的步驟後，你會拿到四個值，分別是：
+
 1. `appId`：應用程式編號
 2. `appSecret`：應用程式密鑰
 3. `accessToken`：綁定粉專的權杖
@@ -37,31 +38,59 @@
 這四個值是建立 bot server 必須的，請務必保密，不要隨意放在不安全的地方。
 
 ## 3. 伺服器設置
-1. clone repository 
+
+### 1. clone repository
+
+```sh
+git clone git@github.com:goodjoblife/check-in-bot.git
+
+cd check-in-bot
+yarn install # 請使用 node >= 7.6 版本
 ```
-git clone git@github.com:barry800414/check-in-machine.git
+
+### 2. 設定環境變數
+
+參考 `config/default.js`，建立新的 `config/development.js`
+
+```js
+module.exports = {
+  MONGODB_URI: "你的 MONGODB URI",
+  CORS_ANY: "TRUE", // 方便本地開發
+  ACCESS_TOKEN: "xxx",
+  VERIFY_TOKEN: "xxx",
+  APP_ID: "xxx",
+  APP_SECRET: "xxx",
+  FRONTEND_URL: "http://localhost:3000", // 如果有同時開發前端，否則不需要
+};
 ```
 
-#### 2.1. 若使用 heroku server 
-2.1.1. 如果你要使用 heroku server ，先把這個 [Tutorial](https://devcenter.heroku.com/articles/getting-started-with-nodejs#introduction) 玩一玩，你就會知道如何 deploy 你的 app 上去
+### 3.1. 若使用 heroku server
 
-2.1.2. 使用 heroku mlab 的 add-on，就會有個 500 mb 的 mongodb 可以用
+3.1.1. 如果你要使用 heroku server ，先把這個 [Tutorial](https://devcenter.heroku.com/articles/getting-started-with-nodejs#introduction) 玩一玩，你就會知道如何 deploy 你的 app 上去
 
-2.1.3. 進 https://dashboard.heroku.com/apps/:app-id/settings 頁面，把上述四個必要的值設定進去
+3.1.2. 使用 heroku mlab 的 add-on，就會有個 500 mb 的 mongodb 可以用
 
-#### 2.2. 若使用 ngrok (小白補充)
+3.1.3. 進 https://dashboard.heroku.com/apps/:app-id/settings 頁面，把上述四個必要的值設定進去
 
-這邊 callback url 可以使用 ngrok，就不需要自己擁有一個 public domain (heroku) 就可以用 Messenger 打 request 到你 localhost
+### 3.2. 若本地開發，使用 ngrok (小白補充)
 
-2.2.1. ngrok 下載: https://ngrok.com/download
+這邊 callback url 可以使用 `ngrok`，就不需要自己擁有一個 public domain (heroku) 就可以用 Messenger 打 request 到你 localhost
 
-2.2.2. 下載之後只要執行 `./ngrok http <PORT>`
+3.2.1. ngrok 下載: https://ngrok.com/download
 
-2.2.3. 一直開著會拿到 http 和 https 的 ngrok 連結 (E.g. https://xxx.ngrok.io)
+3.2.2. 下載之後只要執行 `./ngrok http <PORT>`
 
-2.2.4. 拿這個連結填入到上面設定 webhook 的回呼網址
+3.2.3. 一直開著會拿到 http 和 https 的 ngrok 連結 (E.g. https://xxx.ngrok.io)
 
-2.2.5. 之後跟機器人聊天，應該就要可以看到從 Facebook 打 API 到 ngrok 的 request 了!
+3.2.4. 拿這個連結填入到上面設定 webhook 的回呼網址
+
+3.2.5. 之後跟機器人聊天，應該就要可以看到從 Facebook 打 API 到 ngrok 的 request 了!
+
+### 4. 設定 bot profile
+
+```sh
+npm run bottender:profile:set
+```
 
 ## 4. 設定臉書粉絲專頁
 先進到臉書粉絲專頁的「設定」頁面，左邊有個 Messenger 平台
