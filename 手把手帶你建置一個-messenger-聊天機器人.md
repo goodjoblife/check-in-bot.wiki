@@ -92,7 +92,7 @@ module.exports = {
 npm run bottender:profile:set
 ```
 
-## 4. 設定臉書粉絲專頁
+## 4. 設定臉書粉絲專頁 (開發選用)
 先進到臉書粉絲專頁的「設定」頁面，左邊有個 Messenger 平台
 
 ![2017-12-30 7 16 32](https://user-images.githubusercontent.com/3805975/34453723-161c6230-ed96-11e7-9f98-d75ac95d2000.png)
@@ -105,7 +105,7 @@ npm run bottender:profile:set
 
 ![2017-12-30 7 14 53](https://user-images.githubusercontent.com/3805975/34453721-15cabdd6-ed96-11e7-8981-f990925fd90a.png)
 
-## 5. 送審核
+## 5. 送審核 (開發選用)
 facebook 在通過審核之前，都只有測試人員可以使用，所以記得送審核，才能對外發布。
 進到 [facebook developer console](https://developers.facebook.com/apps/)，進到你的 facebook app
 
