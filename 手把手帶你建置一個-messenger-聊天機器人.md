@@ -1,17 +1,17 @@
 ## 1. 建立粉絲專頁
-詳見[官方文件](https://www.facebook.com/help/104002523024878?helpref=about_content)
+詳見 [官方文件](https://www.facebook.com/help/104002523024878?helpref=about_content)
 
 ## 2. 新增一個 facebook 應用程式
 1. 進入 [Facebook developer console](https://developers.facebook.com/)，點選右上角，我的應用程式，新增應用程式
 ![2017-12-30 4 33 50](https://user-images.githubusercontent.com/3805975/34452679-4e7c614a-ed80-11e7-854b-30c72b154707.png)
 
-2. 給這個 app 一個名字，並填寫聯絡 email 
+2. 給這個 應用程式 (app) 一個名字，並填寫聯絡 email 
 ![2017-12-30 4 34 20](https://user-images.githubusercontent.com/3805975/34452681-4ea43472-ed80-11e7-8f6a-fd3ec03c52fa.png)
 
 3. 種類選 messenger 
 ![2017-12-30 4 34 46](https://user-images.githubusercontent.com/3805975/34452682-4ecc7d38-ed80-11e7-959d-bdc2bb286533.png)
 
-4. 從左邊「產品」-> 「Messenger」可以進到設定頁。這邊是綁定這個 app 到粉絲專頁，產生權杖 （AccessToken）。
+4. 從左邊「產品」-> 「Messenger」可以進到設定頁。這邊是綁定這個 app 到粉絲專頁，產生權杖 （accessToken）。
 ![2017-12-30 4 35 23](https://user-images.githubusercontent.com/3805975/34452683-4ef2e70c-ed80-11e7-9f01-04b062a8f4e5.png)
 
 5. 這邊要設定 webhook 
